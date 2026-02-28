@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>PSK Lab 1 - Tournaments</title>
+</h:head>
+<h:body>
+    <h2>Turnyrai</h2>
+    <h:messages globalOnly="true" style="color: red;"/>
+
+    <h:panelGroup rendered="#{empty tournaments.allTournaments}">
+        <p>Turnyru dar nera.</p>
+    </h:panelGroup>
+
+    <ol>
+        <ui:repeat value="#{tournaments.allTournaments}" var="tournament">
+            <li>
+                <b>#{tournament.title}</b>
+                <h:outputText value=" "/>
+                <h:link value="[Redaguoti]" outcome="tournaments">
+                    <f:param name="tournamentId" value="#{tournament.id}"/>
+                </h:link>
+                <h:outputText value=" - Komandos: "/>
+                <ui:repeat value="#{tournament.teams}" var="team" varStatus="status">
+                    <h:link value="#{team.name}" outcome="athletes">
+                        <f:param name="teamId" value="#{team.id}"/>
+                    </h:link>
+                    <h:outputText value=", " rendered="#{!status.last}"/>
+                </ui:repeat>
+            </li>
+        </ui:repeat>
+    </ol>
+
+    <h3>Prideti turnyra</h3>
+    <h:form>
+        <h:panelGrid columns="2">
+            <h:outputLabel value="Pavadinimas"/>
+            <h:inputText value="#{tournaments.tournamentToCreate.title}" required="true"/>
+
+            <h:outputLabel value="Komandos"/>
+            <h:selectManyCheckbox value="#{tournaments.selectedTeamIdsForCreate}">
+                <f:selectItems value="#{tournaments.allTeams}" var="team"
+                               itemLabel="#{team.name}" itemValue="#{team.id}"/>
+            </h:selectManyCheckbox>
+        </h:panelGrid>
+        <h:commandButton value="Prideti" action="#{tournaments.createTournament}"/>
+    </h:form>
+
+    <h:panelGroup rendered="#{tournaments.tournamentToEdit != null}">
+        <h3>Redaguoti turnyro komandas</h3>
+        <p>
+            <b>Turnyras:</b>
+            <h:outputText value=" #{tournaments.tournamentToEdit.title} (ID=#{tournaments.tournamentToEdit.id})"/>
+        </p>
+        <h:form>
+            <h:panelGrid columns="2">
+                <h:outputLabel value="Komandos"/>
+                <h:selectManyCheckbox value="#{tournaments.selectedTeamIdsForEdit}">
+                    <f:selectItems value="#{tournaments.allTeams}" var="team"
+                                   itemLabel="#{team.name}" itemValue="#{team.id}"/>
+                </h:selectManyCheckbox>
+            </h:panelGrid>
+            <h:commandButton value="Atnaujinti" action="#{tournaments.updateTournamentTeams}"/>
+        </h:form>
+    </h:panelGroup>
+
+    <p>
+        <h:link outcome="index" value="Atgal i komandas"/>
+        <h:outputText value=" | "/>
+        <h:link outcome="myBatis/tournaments" value="MyBatis turnyrai"/>
+    </p>
+</h:body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>PSK Lab 1 - Teams</title>
+</h:head>
+<h:body>
+    <h2>Komandos</h2>
+    <h:messages globalOnly="true" style="color: red;"/>
+    <h:panelGroup rendered="#{not empty teams.errorMessage}">
+        <p style="color: red;">#{teams.errorMessage}</p>
+    </h:panelGroup>
+    <h:panelGroup rendered="#{empty teams.allTeams}">
+        <p>Kol kas komandu nera.</p>
+    </h:panelGroup>
+    <ol>
+        <ui:repeat value="#{teams.allTeams}" var="team">
+            <li>
+                <h:outputText value="#{team.name} "/>
+                <h:link value="[Sportininkai]" outcome="athletes">
+                    <f:param name="teamId" value="#{team.id}"/>
+                </h:link>
+            </li>
+        </ui:repeat>
+    </ol>
+
+    <h3>Prideti komanda</h3>
+    <h:form id="teamCreateForm">
+        <h:inputText id="teamNameInput" value="#{teams.teamToCreate.name}" required="true"/>
+        <h:message for="teamNameInput" style="color: red;"/>
+        <h:commandButton value="Prideti" action="#{teams.createTeam}"/>
+    </h:form>
+
+    <p>
+        <h:link outcome="tournaments" value="I turnyru puslapi"/>
+        <h:outputText value=" | "/>
+        <h:link outcome="myBatis/tournaments" value="MyBatis turnyrai"/>
+    </p>
+</h:body>
+</html>

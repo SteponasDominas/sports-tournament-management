@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="lt.vu.mybatis.dao.TournamentMapper">
+    <resultMap id="TournamentMap" type="lt.vu.mybatis.model.TournamentMyBatis">
+        <id column="ID" jdbcType="INTEGER" property="id"/>
+        <result column="TITLE" jdbcType="VARCHAR" property="title"/>
+    </resultMap>
+
+    <insert id="insert" keyColumn="ID" keyProperty="id" parameterType="lt.vu.mybatis.model.TournamentMyBatis" useGeneratedKeys="true">
+        insert into PUBLIC.TOURNAMENT (TITLE)
+        values (#{title,jdbcType=VARCHAR})
+    </insert>
+
+    <update id="updateByPrimaryKey" parameterType="lt.vu.mybatis.model.TournamentMyBatis">
+        update PUBLIC.TOURNAMENT
+        set TITLE = #{title,jdbcType=VARCHAR}
+        where ID = #{id,jdbcType=INTEGER}
+    </update>
+
+    <select id="selectAll" resultMap="TournamentMap">
+        select ID, TITLE
+        from PUBLIC.TOURNAMENT
+        order by ID
+    </select>
+
+    <select id="selectByTitle" parameterType="java.lang.String" resultMap="TournamentMap">
+        select ID, TITLE
+        from PUBLIC.TOURNAMENT
+        where upper(TITLE) = upper(#{title,jdbcType=VARCHAR})
+    </select>
+</mapper>
