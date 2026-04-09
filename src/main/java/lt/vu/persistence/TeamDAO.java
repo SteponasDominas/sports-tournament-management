@@ -14,11 +14,11 @@ public class TeamDAO {
     private EntityManager em;
 
     public List<Team> loadAll() {
-        return em.createNamedQuery("Team.findAll", Team.class).getResultList();
-    }
-
-    public Team findOne(Integer id) {
-        return em.find(Team.class, id);
+        return em.createQuery(
+                        "select t from Team t order by t.id",
+                        Team.class
+                )
+                .getResultList();
     }
 
     public Team findOneWithAthletes(Integer id) {

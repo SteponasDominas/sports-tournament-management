@@ -14,8 +14,4 @@ public class AthleteDAO {
     public void persist(Athlete athlete) {
         em.persist(athlete);
     }
-
-    public Athlete findOne(Integer id) {
-        return em.find(Athlete.class, id);
-    }
 }

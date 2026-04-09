@@ -8,7 +8,6 @@ import java.util.List;
 
 @Entity
 @Table(name = "TOURNAMENT")
-@NamedQuery(name = "Tournament.findAll", query = "select t from Tournament t order by t.id")
 public class Tournament implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

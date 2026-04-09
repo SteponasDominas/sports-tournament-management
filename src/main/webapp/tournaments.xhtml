@@ -18,10 +18,6 @@
         <ui:repeat value="#{tournaments.allTournaments}" var="tournament">
             <li>
                 <b>#{tournament.title}</b>
-                <h:outputText value=" "/>
-                <h:link value="[Redaguoti]" outcome="tournaments">
-                    <f:param name="tournamentId" value="#{tournament.id}"/>
-                </h:link>
                 <h:outputText value=" - Komandos: "/>
                 <ui:repeat value="#{tournament.teams}" var="team" varStatus="status">
                     <h:link value="#{team.name}" outcome="athletes">
@@ -47,24 +43,6 @@
         </h:panelGrid>
         <h:commandButton value="Prideti" action="#{tournaments.createTournament}"/>
     </h:form>
-
-    <h:panelGroup rendered="#{tournaments.tournamentToEdit != null}">
-        <h3>Redaguoti turnyro komandas</h3>
-        <p>
-            <b>Turnyras:</b>
-            <h:outputText value=" #{tournaments.tournamentToEdit.title} (ID=#{tournaments.tournamentToEdit.id})"/>
-        </p>
-        <h:form>
-            <h:panelGrid columns="2">
-                <h:outputLabel value="Komandos"/>
-                <h:selectManyCheckbox value="#{tournaments.selectedTeamIdsForEdit}">
-                    <f:selectItems value="#{tournaments.allTeams}" var="team"
-                                   itemLabel="#{team.name}" itemValue="#{team.id}"/>
-                </h:selectManyCheckbox>
-            </h:panelGrid>
-            <h:commandButton value="Atnaujinti" action="#{tournaments.updateTournamentTeams}"/>
-        </h:form>
-    </h:panelGroup>
 
     <p>
         <h:link outcome="index" value="Atgal i komandas"/>

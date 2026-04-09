@@ -15,8 +15,6 @@ import javax.persistence.PersistenceException;
 import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @Named
 @RequestScoped
@@ -28,43 +26,14 @@ public class Tournaments {
     private TeamDAO teamDAO;
 
     private Tournament tournamentToCreate = new Tournament();
-    private Tournament tournamentToEdit;
     private List<Tournament> allTournaments;
     private List<Team> allTeams;
     private List<Integer> selectedTeamIdsForCreate = new ArrayList<>();
-    private List<Integer> selectedTeamIdsForEdit = new ArrayList<>();
 
     @PostConstruct
     public void init() {
         this.allTournaments = tournamentDAO.loadAllWithTeams();
         this.allTeams = teamDAO.loadAll();
-
-        Map<String, String> params = FacesContext.getCurrentInstance()
-                .getExternalContext()
-                .getRequestParameterMap();
-        String editIdText = params.get("tournamentId");
-        if (editIdText != null && !editIdText.trim().isEmpty()) {
-            try {
-                Integer editId = Integer.parseInt(editIdText);
-                this.tournamentToEdit = tournamentDAO.findOneWithTeams(editId);
-                if (this.tournamentToEdit == null) {
-                    FacesContext.getCurrentInstance().addMessage(null,
-                            new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                                    "Turnyras nerastas.",
-                                    null));
-                } else {
-                    this.selectedTeamIdsForEdit = this.tournamentToEdit.getTeams()
-                            .stream()
-                            .map(Team::getId)
-                            .collect(Collectors.toList());
-                }
-            } catch (NumberFormatException e) {
-                FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                                "Neteisingas turnyro ID.",
-                                null));
-            }
-        }
     }
 
     @Transactional
@@ -95,52 +64,6 @@ public class Tournaments {
         return "tournaments?faces-redirect=true";
     }
 
-    @Transactional
-    public String updateTournamentTeams() {
-        if (tournamentToEdit == null || tournamentToEdit.getId() == null) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                            "Turnyras neparinktas.",
-                            null));
-            return null;
-        }
-        Tournament managedTournament = tournamentDAO.findOneWithTeams(tournamentToEdit.getId());
-        if (managedTournament == null) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                            "Turnyras nerastas.",
-                            null));
-            return null;
-        }
-
-        try {
-            List<Team> oldTeams = new ArrayList<>(managedTournament.getTeams());
-            for (Team oldTeam : oldTeams) {
-                oldTeam.getTournaments().remove(managedTournament);
-            }
-
-            List<Team> newTeams = selectedTeamIdsForEdit.isEmpty()
-                    ? new ArrayList<>()
-                    : teamDAO.findByIds(selectedTeamIdsForEdit);
-
-            for (Team newTeam : newTeams) {
-                if (!newTeam.getTournaments().contains(managedTournament)) {
-                    newTeam.getTournaments().add(managedTournament);
-                }
-            }
-
-            managedTournament.setTeams(newTeams);
-        } catch (PersistenceException e) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                            "Nepavyko atnaujinti turnyro komandu.",
-                            null));
-            return null;
-        }
-
-        return "tournaments?faces-redirect=true";
-    }
-
     public Tournament getTournamentToCreate() {
         return tournamentToCreate;
     }
@@ -157,23 +80,11 @@ public class Tournaments {
         return allTeams;
     }
 
-    public Tournament getTournamentToEdit() {
-        return tournamentToEdit;
-    }
-
     public List<Integer> getSelectedTeamIdsForCreate() {
         return selectedTeamIdsForCreate;
     }
 
     public void setSelectedTeamIdsForCreate(List<Integer> selectedTeamIdsForCreate) {
         this.selectedTeamIdsForCreate = selectedTeamIdsForCreate;
-    }
-
-    public List<Integer> getSelectedTeamIdsForEdit() {
-        return selectedTeamIdsForEdit;
-    }
-
-    public void setSelectedTeamIdsForEdit(List<Integer> selectedTeamIdsForEdit) {
-        this.selectedTeamIdsForEdit = selectedTeamIdsForEdit;
     }
 }

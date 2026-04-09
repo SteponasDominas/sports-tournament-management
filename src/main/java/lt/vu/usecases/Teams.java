@@ -4,15 +4,17 @@ import lt.vu.entities.Team;
 import lt.vu.persistence.TeamDAO;
 
 import javax.annotation.PostConstruct;
-import javax.enterprise.inject.Model;
+import javax.enterprise.context.RequestScoped;
 import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
 import javax.inject.Inject;
+import javax.inject.Named;
 import javax.persistence.PersistenceException;
 import javax.transaction.Transactional;
 import java.util.List;
 
-@Model
+@Named
+@RequestScoped
 public class Teams {
     private static final String TEAM_NAME_INPUT_ID = "teamCreateForm:teamNameInput";
 

@@ -6,7 +6,6 @@ import java.io.Serializable;
 
 @Entity
 @Table(name = "ATHLETE")
-@NamedQuery(name = "Athlete.findAll", query = "select a from Athlete a order by a.id")
 public class Athlete implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
