@@ -1,27 +1,45 @@
-# PSK laboratorinis 1
+# Sports Tournament Management
 
-Projektas igyvendina minimalius 1 laboratorinio reikalavimus:
+A Java web application developed for a Vilnius University software engineering lab. It demonstrates relational data modelling, persistence, transaction management and server-rendered interfaces.
 
-- 3 esybes: `Team`, `Athlete`, `Tournament`.
-- Rysiai:
-  - `Athlete (* -> 1 Team)` (`many-to-one` / `one-to-many`).
-  - `Team (* <-> * Tournament)` (`many-to-many`) per tarpine lentele `TEAM_TOURNAMENT`.
-- UI su JSF:
-  - `index.xhtml` - komandos + naujos komandos forma.
-  - `athletes.xhtml` - komandos sportininkai + naujo sportininko forma.
-  - `tournaments.xhtml` - turnyrai su komandu sarasu + naujo turnyro forma su `selectManyCheckbox`.
-  - `myBatis/tournaments.xhtml` - MyBatis insert/update demonstracija.
-- Duomenu prieiga:
-  - JPA DAO: `TeamDAO`, `AthleteDAO`, `TournamentDAO`.
-  - MyBatis DAO: `TournamentMapper`.
-- Transakcijos: deklaratyvios per `@Transactional` use-case metoduose.
+## Features
 
-## Paleidimas
+- Create and manage sports teams, athletes and tournaments.
+- Associate athletes with teams and teams with tournaments.
+- Compare JPA and MyBatis data access approaches.
+- Use declarative transactions in application use cases.
 
-1. IntelliJ atidaryti projekta per `pom.xml`.
-2. WildFly 26 sukonfiguruoti kaip application server.
-3. Artifact: `psk-lab1:war exploded`.
-4. Isitikinti, kad deploy'inamas `WEB-INF/psk-ds.xml`.
-5. Paleisti serveri ir atidaryti:
-   - `http://localhost:8080/psk-lab1/`
+## Technology stack
 
+Java 8 target, Jakarta EE 8, JSF, JPA, MyBatis, H2, Maven, WildFly 26.
+
+## Data model
+
+- `Team`, `Athlete`, `Tournament`.
+- Athletes belong to a team (many-to-one / one-to-many).
+- Teams and tournaments have a many-to-many relationship via `TEAM_TOURNAMENT`.
+
+## Application structure
+
+| Component | Purpose |
+| --- | --- |
+| `index.xhtml` | List teams and create a new team |
+| `athletes.xhtml` | View team athletes and add a new athlete |
+| `tournaments.xhtml` | Manage tournaments and their associated teams |
+| `myBatis/tournaments.xhtml` | Demonstrate MyBatis insert and update operations |
+| `TeamDAO`, `AthleteDAO`, `TournamentDAO` | JPA data access |
+| `TournamentMapper` | MyBatis data access |
+
+Transaction boundaries are declared using `@Transactional` in use-case methods.
+
+## Running locally
+
+1. Open the Maven project using `pom.xml` in IntelliJ IDEA.
+2. Configure WildFly 26 as the application server.
+3. Configure the `psk-lab1:war exploded` deployment artifact.
+4. Ensure `WEB-INF/psk-ds.xml` is deployed.
+5. Start the server and open http://localhost:8080/psk-lab1/.
+
+## Academic context
+
+This repository is an individual university laboratory project focused on persistence techniques and enterprise application development. See [LAB1_DOKUMENTACIJA.md](LAB1_DOKUMENTACIJA.md) for the original lab documentation in Lithuanian.
